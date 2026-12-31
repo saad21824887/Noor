@@ -1,0 +1,308 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --noor-font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --noor-font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --noor-font-arabic: 'Amiri', 'Scheherazade New', serif;
+    --noor-font-indopak: 'Scheherazade New', 'Amiri', serif;
+    --noor-font-urdu: 'Noto Nastaliq Urdu', 'Amiri', serif;
+    --noor-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    /* Theme accent defaults (Emerald Oasis) */
+    --noor-accent: #0f766e;
+    --noor-accent-hover: #115e59;
+    --noor-accent-soft: rgba(15, 118, 110, 0.12);
+    --noor-accent-contrast: #ffffff;
+
+    /* Glass tokens (Light) */
+    --noor-glass-bg: rgba(255, 255, 255, 0.72);
+    --noor-glass-bg-strong: rgba(255, 255, 255, 0.86);
+    --noor-glass-border: rgba(255, 255, 255, 0.65);
+    --noor-glass-stroke: rgba(15, 23, 42, 0.08);
+    --noor-glass-shadow: 0 12px 40px -12px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    --noor-text: #0f172a;
+    --noor-text-muted: #475569;
+    --noor-text-subtle: #64748b;
+    --noor-divider: rgba(15, 23, 42, 0.08);
+  }
+
+  .dark {
+    --noor-accent: #2dd4bf;
+    --noor-accent-hover: #5eead4;
+    --noor-accent-soft: rgba(45, 212, 191, 0.16);
+    --noor-accent-contrast: #042f2e;
+
+    --noor-glass-bg: rgba(15, 23, 42, 0.62);
+    --noor-glass-bg-strong: rgba(15, 23, 42, 0.82);
+    --noor-glass-border: rgba(255, 255, 255, 0.12);
+    --noor-glass-stroke: rgba(255, 255, 255, 0.09);
+    --noor-glass-shadow: 0 16px 48px -16px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --noor-text: #f1f5f9;
+    --noor-text-muted: #cbd5e1;
+    --noor-text-subtle: #94a3b8;
+    --noor-divider: rgba(255, 255, 255, 0.09);
+  }
+
+  /* Theme variants */
+  [data-theme="sapphire"] {
+    --noor-accent: #1d4ed8;
+    --noor-accent-hover: #1e40af;
+    --noor-accent-soft: rgba(29, 78, 216, 0.12);
+    --noor-accent-contrast: #ffffff;
+  }
+  .dark [data-theme="sapphire"] {
+    --noor-accent: #60a5fa;
+    --noor-accent-hover: #93c5fd;
+    --noor-accent-soft: rgba(96, 165, 250, 0.16);
+    --noor-accent-contrast: #0f172a;
+  }
+
+  [data-theme="amber"] {
+    --noor-accent: #b45309;
+    --noor-accent-hover: #92400e;
+    --noor-accent-soft: rgba(180, 83, 9, 0.12);
+    --noor-accent-contrast: #ffffff;
+  }
+  .dark [data-theme="amber"] {
+    --noor-accent: #fbbf24;
+    --noor-accent-hover: #fcd34d;
+    --noor-accent-soft: rgba(251, 191, 36, 0.16);
+    --noor-accent-contrast: #1c1917;
+  }
+
+  [data-theme="rose"] {
+    --noor-accent: #9f1239;
+    --noor-accent-hover: #881337;
+    --noor-accent-soft: rgba(159, 18, 57, 0.12);
+    --noor-accent-contrast: #ffffff;
+  }
+  .dark [data-theme="rose"] {
+    --noor-accent: #fb7185;
+    --noor-accent-hover: #fda4af;
+    --noor-accent-soft: rgba(251, 113, 133, 0.16);
+    --noor-accent-contrast: #1c080d;
+  }
+
+  [data-theme="slate"] {
+    --noor-accent: #334155;
+    --noor-accent-hover: #1e293b;
+    --noor-accent-soft: rgba(51, 65, 85, 0.12);
+    --noor-accent-contrast: #ffffff;
+  }
+  .dark [data-theme="slate"] {
+    --noor-accent: #e2e8f0;
+    --noor-accent-hover: #f8fafc;
+    --noor-accent-soft: rgba(226, 232, 240, 0.16);
+    --noor-accent-contrast: #0f172a;
+  }
+
+  html {
+    font-family: var(--noor-font-ui);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[dir="rtl"][lang="ur"] {
+    font-family: var(--noor-font-urdu);
+    line-height: 2;
+  }
+
+  html[dir="rtl"][lang="ar"] {
+    font-family: 'Amiri', var(--noor-font-ui);
+  }
+
+  body {
+    margin: 0;
+    color: var(--noor-text);
+    background-color: #edf2f7;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #070d1c;
+  }
+
+  /* Accessibility: reduce transparency */
+  [data-reduce-transparency="true"] {
+    --noor-glass-bg: rgba(255, 255, 255, 0.98);
+    --noor-glass-bg-strong: rgba(255, 255, 255, 1);
+  }
+  .dark [data-reduce-transparency="true"] {
+    --noor-glass-bg: rgba(15, 23, 42, 0.98);
+    --noor-glass-bg-strong: rgba(15, 23, 42, 1);
+  }
+  [data-reduce-transparency="true"] .liquid-glass,
+  [data-reduce-transparency="true"] .liquid-glass-strong {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Accessibility: reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  [data-reduce-motion="true"] *,
+  [data-reduce-motion="true"] *::before,
+  [data-reduce-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Large text scaling */
+  [data-text-scale="large"] {
+    font-size: 112.5%;
+  }
+  [data-text-scale="xlarge"] {
+    font-size: 125%;
+  }
+}
+
+/* Liquid Glass surface utility classes */
+.liquid-glass {
+  background: var(--noor-glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--noor-glass-stroke);
+  box-shadow: var(--noor-glass-shadow);
+}
+
+.liquid-glass-strong {
+  background: var(--noor-glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid var(--noor-glass-border);
+  box-shadow: var(--noor-glass-shadow);
+}
+
+.font-display {
+  font-family: var(--noor-font-display);
+}
+.font-arabic {
+  font-family: var(--noor-font-arabic);
+  line-height: 2.1;
+}
+.font-indopak {
+  font-family: var(--noor-font-indopak);
+  line-height: 2.3;
+}
+.font-urdu {
+  font-family: var(--noor-font-urdu);
+  line-height: 2.25;
+}
+.font-mono-num {
+  font-family: var(--noor-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sky period gradients from Fajr to Isha */
+.sky-fajr {
+  background: linear-gradient(155deg, #d7e3fc 0%, #e9d8fd 48%, #fde2d9 100%);
+}
+.dark .sky-fajr {
+  background: linear-gradient(155deg, #0b1636 0%, #1c2454 52%, #3a2645 100%);
+}
+
+.sky-sunrise {
+  background: linear-gradient(155deg, #fde8d7 0%, #fbd6c4 45%, #dbeafe 100%);
+}
+.dark .sky-sunrise {
+  background: linear-gradient(155deg, #1e1b38 0%, #432944 50%, #5c3a3e 100%);
+}
+
+.sky-dhuhr {
+  background: linear-gradient(155deg, #e0f2fe 0%, #edf5fb 50%, #f1f5f9 100%);
+}
+.dark .sky-dhuhr {
+  background: linear-gradient(155deg, #0a1f33 0%, #0f2942 50%, #0b1526 100%);
+}
+
+.sky-asr {
+  background: linear-gradient(155deg, #fef3dc 0%, #f5efe6 48%, #e2ebf5 100%);
+}
+.dark .sky-asr {
+  background: linear-gradient(155deg, #171f32 0%, #2b2938 50%, #3d312c 100%);
+}
+
+.sky-maghrib {
+  background: linear-gradient(155deg, #f9d8c7 0%, #e7d1df 52%, #cad6ec 100%);
+}
+.dark .sky-maghrib {
+  background: linear-gradient(155deg, #131b35 0%, #342142 52%, #5b2e3a 100%);
+}
+
+.sky-isha {
+  background: linear-gradient(155deg, #dce3f2 0%, #e4e8f4 50%, #eef2f8 100%);
+}
+.dark .sky-isha {
+  background: linear-gradient(155deg, #040916 0%, #0b162d 50%, #111e38 100%);
+}
+
+/* Smooth page enter */
+@keyframes noorFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.noor-enter {
+  animation: noorFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tajweed coloring rules */
+.tj-ghunnah { color: #059669; }
+.dark .tj-ghunnah { color: #34d399; }
+.tj-qalqalah { color: #0284c7; }
+.dark .tj-qalqalah { color: #38bdf8; }
+.tj-madd { color: #dc2626; }
+.dark .tj-madd { color: #f87171; }
+.tj-idgham { color: #7c3aed; }
+.dark .tj-idgham { color: #a78bfa; }
+.tj-ikhfa { color: #d97706; }
+.dark .tj-ikhfa { color: #fbbf24; }
+.tj-silent { opacity: 0.48; }
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 999px;
+}
+
+/* Print stylesheet for Monthly Timetable PDF export */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .liquid-glass, .liquid-glass-strong {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}

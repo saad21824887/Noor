@@ -1,0 +1,6 @@
+{
+  "name": "Noor",
+  "description": "Offline-first Muslim companion for prayer times, verified Quran text reading, worship guides, Islamic learning, trackers, family profiles, and calculators. No azan audio, no Quran recitation, no ads, and no sign-up.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
